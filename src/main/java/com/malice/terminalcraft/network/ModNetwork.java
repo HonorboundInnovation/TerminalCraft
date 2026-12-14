@@ -41,7 +41,7 @@ public final class ModNetwork {
         }
     }
 
-    private static final String PROTOCOL = "9";
+    private static final String PROTOCOL = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(TerminalCraftMod.MODID, "main"),
             () -> PROTOCOL,
@@ -143,6 +143,7 @@ public final class ModNetwork {
                 MonitorConfigPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
+        OperationsProjectPackets.register(CHANNEL);
         registered = true;
     }
 
